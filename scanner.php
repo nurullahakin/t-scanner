@@ -4,6 +4,17 @@ require_once __DIR__ . "/utils/file.php";
 require_once __DIR__ . "/utils/date.php";
 require_once __DIR__ . "/utils/debug.php";
 
+require_once __DIR__ . "/helpers.php";
+
+$result = [
+    // [
+    //     "function" => "t",
+    //     "message" => "Merhaba, Dünya!",
+    //     "path" => "/path/to/file.php",
+    //     "line" => 3,
+    // ],
+];
+
 $translationFunctions = ["t"];
 $targetFileExtensions = ["php", "js", "html", "tpl"];
 
@@ -15,4 +26,18 @@ if (empty($scanDir) || !is_dir($scanDir)) {
 
 $files = getFiles($scanDir, $targetFileExtensions, true);
 
-dump($files);
+foreach ($files["php"] as $filePath) {
+    $content = file_get_contents($filePath);
+    $calls = findFunctionCallsViaToken($content, $translationFunctions);
+    foreach ($calls as $call) {
+        $result[] = [
+            "function" => $call["function"],
+            "message" => $call["argsExpr"],
+            "path" => $filePath,
+            "line" => $call["line"],
+        ];
+    }
+}
+
+// dump($files);
+dump($result);
