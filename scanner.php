@@ -37,7 +37,8 @@ foreach ($files as $ext => $extFiles) {
         foreach ($calls as $call) {
             $result[] = [
                 "function" => $call["function"],
-                "message" => $call["argsExpr"],
+                "argsExpr" => $call["argsExpr"],
+                "message" => null,
                 "path" => $filePath,
                 "line" => $call["line"],
             ];
