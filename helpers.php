@@ -83,3 +83,8 @@ function findFunctionCallsViaRegex($content, $functionNames)
     }
     return $calls;
 }
+
+function isSingleTranslationString($str)
+{
+    return preg_match('/^["\'`].*["\'`]$/', $str);
+}
