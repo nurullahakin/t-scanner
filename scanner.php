@@ -39,5 +39,18 @@ foreach ($files["php"] as $filePath) {
     }
 }
 
+foreach ($files["js"] as $filePath) {
+    $content = file_get_contents($filePath);
+    $calls = findFunctionCallsViaRegex($content, $translationFunctions);
+    foreach ($calls as $call) {
+        $result[] = [
+            "function" => $call["function"],
+            "message" => $call["argsExpr"],
+            "path" => $filePath,
+            "line" => $call["line"],
+        ];
+    }
+}
+
 // dump($files);
 dump($result);
