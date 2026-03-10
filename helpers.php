@@ -48,3 +48,38 @@ function findFunctionCallsViaToken($content, $functionNames)
     }
     return $calls;
 }
+
+function findFunctionCallsViaRegex($content, $functionNames)
+{
+    $calls = [];
+    foreach ($functionNames as $functionName) {
+        $pattern = '/
+            (?<!->)
+            (?<!::)
+            (?<!\.)
+            (?<!new\s)
+            (?<!function\s)
+            \b' . preg_quote($functionName, '/') . '\s*
+            \(                         # opening
+                (
+                    (?:                # argument expression
+                        [^()]+         # non-parens
+                        |
+                        \( (?1) \)     # recursive
+                    )*
+                )
+            \)
+        /xs';
+        if (preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) {
+            foreach ($matches[1] as $match) {
+
+                $calls[] = [
+                    "function" => $functionName,
+                    "argsExpr" => trim($match[0]),
+                    "line" => null
+                ];
+            }
+        }
+    }
+    return $calls;
+}
