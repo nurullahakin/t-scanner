@@ -38,7 +38,7 @@ foreach ($files as $ext => $extFiles) {
             $result[] = [
                 "function" => $call["function"],
                 "argsExpr" => $call["argsExpr"],
-                "message" => null,
+                "message" => isSingleTranslationString($call["argsExpr"]) ? $call["argsExpr"] : null,
                 "path" => $filePath,
                 "line" => $call["line"],
             ];
