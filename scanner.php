@@ -26,55 +26,22 @@ if (empty($scanDir) || !is_dir($scanDir)) {
 
 $files = getFiles($scanDir, $targetFileExtensions, true);
 
-foreach ($files["php"] as $filePath) {
-    $content = file_get_contents($filePath);
-    $calls = findFunctionCallsViaToken($content, $translationFunctions);
-    foreach ($calls as $call) {
-        $result[] = [
-            "function" => $call["function"],
-            "message" => $call["argsExpr"],
-            "path" => $filePath,
-            "line" => $call["line"],
-        ];
-    }
-}
-
-foreach ($files["js"] as $filePath) {
-    $content = file_get_contents($filePath);
-    $calls = findFunctionCallsViaRegex($content, $translationFunctions);
-    foreach ($calls as $call) {
-        $result[] = [
-            "function" => $call["function"],
-            "message" => $call["argsExpr"],
-            "path" => $filePath,
-            "line" => $call["line"],
-        ];
-    }
-}
-
-foreach ($files["tpl"] as $filePath) {
-    $content = file_get_contents($filePath);
-    $calls = findFunctionCallsViaRegex($content, $translationFunctions);
-    foreach ($calls as $call) {
-        $result[] = [
-            "function" => $call["function"],
-            "message" => $call["argsExpr"],
-            "path" => $filePath,
-            "line" => $call["line"],
-        ];
-    }
-}
-
-foreach ($files["html"] as $filePath) {
-    $content = file_get_contents($filePath);
-    $calls = findFunctionCallsViaRegex($content, $translationFunctions);
-    foreach ($calls as $call) {
-        $result[] = [
-            "function" => $call["function"],
-            "message" => $call["argsExpr"],
-            "path" => $filePath,
-            "line" => $call["line"],
-        ];
+foreach ($files as $ext => $extFiles) {
+    foreach ($extFiles as $filePath) {
+        $content = file_get_contents($filePath);
+        if ($ext == "php") {
+            $calls = findFunctionCallsViaToken($content, $translationFunctions);
+        } else {
+            $calls = findFunctionCallsViaRegex($content, $translationFunctions);
+        }
+        foreach ($calls as $call) {
+            $result[] = [
+                "function" => $call["function"],
+                "message" => $call["argsExpr"],
+                "path" => $filePath,
+                "line" => $call["line"],
+            ];
+        }
     }
 }
 
