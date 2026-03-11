@@ -6,14 +6,7 @@ require_once __DIR__ . "/utils/debug.php";
 
 require_once __DIR__ . "/helpers.php";
 
-$result = [
-    // [
-    //     "function" => "t",
-    //     "message" => "Merhaba, Dünya!",
-    //     "path" => "/path/to/file.php",
-    //     "line" => 3,
-    // ],
-];
+$result = [];
 
 $translationFunctions = ["t"];
 $targetFileExtensions = ["php", "js", "html", "tpl"];
