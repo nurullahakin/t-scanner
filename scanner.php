@@ -3,6 +3,9 @@
 require_once __DIR__ . "/utils/file.php";
 require_once __DIR__ . "/utils/date.php";
 require_once __DIR__ . "/utils/debug.php";
+require_once __DIR__ . "/utils/array.php";
+require_once __DIR__ . "/utils/string.php";
+require_once __DIR__ . "/utils/json.php";
 
 require_once __DIR__ . "/helpers.php";
 
@@ -40,4 +43,35 @@ foreach ($files as $ext => $extFiles) {
 }
 
 // dump($files);
+// dump($scanResult);
+
+
+$compareResult = [
+    "missing" => [],
+    "problematic" => [],
+];
+
+$dictionaryPath = $scanDir . "/languages/en/dynamic.jsonc";
+$dictionaryContent = file_get_contents($dictionaryPath);
+$dictionaryContent = removeJsonComments($dictionaryContent);
+$dictionary = json_decode($dictionaryContent, true) ?? [];
+
+foreach ($scanResult as $entry) {
+    $message = unquote($entry["message"] ?? "");
+    if (empty($message)) {
+        $compareResult["problematic"][] = $entry;
+        continue;
+    }
+    if (empty($dictionary[$message])) {
+        $compareResult["missing"][] = $entry;
+        continue;
+    }
+}
+
+$scanResult = array_group_by($scanResult, "path");
+$compareResult["missing"] = array_group_by($compareResult["missing"], "path");
+$compareResult["problematic"] = array_group_by($compareResult["problematic"], "path");
+
 dump($scanResult);
+dump($dictionary);
+dump($compareResult);
