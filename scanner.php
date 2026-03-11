@@ -6,7 +6,7 @@ require_once __DIR__ . "/utils/debug.php";
 
 require_once __DIR__ . "/helpers.php";
 
-$result = [];
+$scanResult = [];
 
 $translationFunctions = ["t"];
 $targetFileExtensions = ["php", "js", "html", "tpl"];
@@ -28,7 +28,7 @@ foreach ($files as $ext => $extFiles) {
             $calls = findFunctionCallsViaRegex($content, $translationFunctions);
         }
         foreach ($calls as $call) {
-            $result[] = [
+            $scanResult[] = [
                 "function" => $call["function"],
                 "argsExpr" => $call["argsExpr"],
                 "message" => isSingleTranslationString($call["argsExpr"]) ? $call["argsExpr"] : null,
@@ -40,4 +40,4 @@ foreach ($files as $ext => $extFiles) {
 }
 
 // dump($files);
-dump($result);
+dump($scanResult);
